@@ -1,0 +1,7 @@
+In this  project we are going to create a voting app
+Following libraries has been imported so far
+    1. Spring Web
+    2. Data JPA
+    3. MySQL connecter
+    4. Lombok
+
