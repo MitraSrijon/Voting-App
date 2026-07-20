@@ -5,3 +5,5 @@ Following libraries has been imported so far
     3. MySQL connecter
     4. Lombok
 
+20 July - Add the logic of gettting all the polls
+                           Getting all the polls by ID
