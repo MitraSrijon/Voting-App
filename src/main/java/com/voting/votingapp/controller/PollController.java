@@ -1,6 +1,7 @@
 package com.voting.votingapp.controller;
 
 import com.voting.votingapp.model.Poll;
+import com.voting.votingapp.model.Vote;
 import com.voting.votingapp.service.PollService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -31,12 +32,18 @@ public class PollController {
         return pollService.getAllPolls();
     }
 
-    //Getting thhe poll by id
+    //Getting the poll by id
     @GetMapping("/{id}")
     public ResponseEntity<Poll> getPollByID(@PathVariable Long id){
         return pollService.getPollByID(id)
                 .map(ResponseEntity :: ok)
                 .orElse(ResponseEntity.notFound().build());
+    }
+
+    //Logic of adding the vote
+    @PostMapping("/vote")
+    public void vote(@RequestBody Vote vote){
+        pollService.vote(vote.getPollId() , vote.getOptionIndex());
     }
 
 }
