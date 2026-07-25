@@ -1,10 +1,10 @@
-export interface OptionVote{
-    optionText : string;
-    votes : number;
+export interface Poll {
+  id: number;
+  question: string;
+  options: OptionVote[];
 }
 
-export interface Poll {
-    id :  number;
-    question : string;
-    options : OptionVote[];
+export interface OptionVote {
+  voteOption: string;
+  voteCount: number;
 }

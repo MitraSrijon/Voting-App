@@ -1,0 +1,14 @@
+<h1 class="mt-4 text-center">Available Polls</h1>
+
+<div>
+  <div *ngFor="let poll of polls" class="border rounded p3 mb3">
+    <h3>{{ poll.question }}</h3>
+    <div class="polls-list">
+      <div *ngFor="let option of poll.options; let i = index">
+        <button class="btn btn-outline-primary me-2 mt-2">
+          {{ option.voteOption }} ({{ option.voteCount }} votes)
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

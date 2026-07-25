@@ -1,0 +1,33 @@
+import { Component, OnInit } from '@angular/core';
+import { PollService } from '../poll.service';
+import { Poll } from '../poll.models';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+
+@Component({
+  selector: 'app-poll',
+  standalone: true,
+  imports: [CommonModule, FormsModule],
+  templateUrl: './poll.html',
+  styleUrl: './poll.css',
+})
+export class PollComponent implements OnInit {
+  polls: Poll[] = [];
+  constructor(private pollservice: PollService) {}
+
+  ngOnInit(): void {
+    this.loadPolls();
+  }
+
+  loadPolls() {
+    this.pollservice.getPolls().subscribe({
+      next: (data) => {
+        console.log('Received data:', data);
+        this.polls = data;
+      },
+      error: (error) => {
+        console.error('Error fetching polls : ', error);
+      },
+    });
+  }
+}
