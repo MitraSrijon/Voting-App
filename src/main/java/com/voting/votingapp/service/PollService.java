@@ -47,7 +47,7 @@ public class PollService {
         List<OptionVote> options = poll.getOptions();
 
         //If the index given by the user is wrong
-        if(optionIndex < 0 || optionIndex > options.size()){
+        if(optionIndex < 0 || optionIndex >= options.size()){
             throw new IllegalArgumentException("Invalid option index");
         }
 

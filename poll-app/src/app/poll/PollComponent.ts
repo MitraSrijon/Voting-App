@@ -12,6 +12,17 @@ import { FormsModule } from '@angular/forms';
   styleUrl: './poll.css',
 })
 export class PollComponent implements OnInit {
+  newPoll: Poll = {
+    id: 0,
+    question: '',
+    options: [
+      { voteOption: '', voteCount: 0 },
+      { voteOption: '', voteCount: 0 },
+      { voteOption: '', voteCount: 0 },
+      { voteOption: '', voteCount: 0 },
+    ],
+  };
+
   polls: Poll[] = [];
   constructor(private pollservice: PollService) {}
 
@@ -29,5 +40,52 @@ export class PollComponent implements OnInit {
         console.error('Error fetching polls : ', error);
       },
     });
+  }
+
+  resetPoll() {
+    this.newPoll = {
+      id: 0,
+      question: '',
+      options: [
+        { voteOption: '', voteCount: 0 },
+        { voteOption: '', voteCount: 0 },
+        { voteOption: '', voteCount: 0 },
+        { voteOption: '', voteCount: 0 },
+      ],
+    };
+  }
+
+  addOption() {
+    this.newPoll.options.push({ voteOption: '', voteCount: 0 });
+  }
+
+  createPoll() {
+    this.pollservice.createPoll(this.newPoll).subscribe({
+      next: (createPoll) => {
+        this.polls.push(createPoll);
+        this.resetPoll();
+      },
+      error: (error) => {
+        console.error('Error creating polls : ', error);
+      },
+    });
+  }
+
+  vote(pollID: number, optionIndex: number) {
+    this.pollservice.vote(pollID, optionIndex).subscribe({
+      next: () => {
+        const poll = this.polls.find((p) => p.id === pollID);
+        if (poll) {
+          poll.options[optionIndex].voteCount++;
+        }
+      },
+      error: (error) => {
+        console.error('Error voting on a poll:', error);
+      },
+    });
+  }
+
+  trackByIndex(index: number): number {
+    return index;
   }
 }

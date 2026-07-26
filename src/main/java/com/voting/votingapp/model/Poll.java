@@ -16,7 +16,7 @@ public class Poll {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long ID;
+    private Long id;
     private String question;
 
     @ElementCollection //This annotation helps to create a separate table. It maps it using @ID which we specified.

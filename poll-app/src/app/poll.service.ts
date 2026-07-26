@@ -22,8 +22,8 @@ export class PollService {
   }
 
   //Logic of voting
-  vote(pollID: number, optionIndex: number): Observable<void> {
-    const url = '${{this.baseUrl}/vote}';
-    return this.http.post<void>(url, { pollID, optionIndex });
+  vote(pollId: number, optionIndex: number): Observable<void> {
+    const url = `${this.baseUrl}/vote`;
+    return this.http.post<void>(url, { pollId, optionIndex });
   }
 }
